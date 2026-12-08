@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karim Touati</title>
+<meta name="description" content="Portfolio interactif de Karim Touati, étudiant en BTS SIO SISR en reconversion, à la recherche d'une alternance dans la métropole lilloise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#haut"><span class="lg">&gt;_</span>karim.touati</a>
+  <ul>
+    <li><a href="#terminal">Terminal</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#situations">Situations</a></li>
+    <li><a href="#reseau">Projets</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+  <a class="nbtn" href="#contact">Me recruter</a>
+</div></nav>
+
+<header class="hero band" id="haut"><div class="wrap">
+  <div class="badge"><span class="live"></span>Disponible · alternance 18 mois · métropole lilloise</div>
+  <h1 id="name" data-text="KARIM TOUATI">KARIM TOUATI</h1>
+  <p class="type">&gt; <span id="typed">Technicien support informatique</span><span class="caret"></span></p>
+  <p class="intro">Après 22 ans sur le terrain, je me reconvertis dans les <b>systèmes et réseaux</b>. En BTS SIO option SISR à MyDigitalSchool Lille, je cherche une entreprise pour mon alternance jusqu'en juillet 2028.</p>
+  <div class="btns">
+    <a class="btn main" href="#terminal">Lancer le terminal</a>
+    <a class="btn" href="#situations">Voir mes situations</a>
+  </div>
+  <div class="stats">
+    <div><b data-count="22">22</b><span>ans d'expérience terrain</span></div>
+    <div><b data-count="3">3</b><span>situations professionnelles</span></div>
+    <div><b data-count="5">5</b><span>projets techniques</span></div>
+    <div><b>2028</b><span>objectif admin réseau</span></div>
+  </div>
+</div></header>
+
+<section class="band" id="terminal"><div class="wrap term-grid">
+  <div>
+    <h2>Explore mon profil<br>en ligne de commande</h2>
+    <p class="sub">Tape une commande ou clique sur un raccourci. Essaie <code>help</code>, et pour les recruteurs : <code>sudo recruter karim</code>.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="term" id="term">
+    <div class="bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><b>karim@portfolio: ~</b></div>
+    <div class="screen" id="screen" aria-live="polite"></div>
+    <form class="prompt" id="prompt" autocomplete="off">
+      <label for="cmd" class="pr">karim@portfolio:~$</label>
+      <input id="cmd" name="cmd" spellcheck="false" autocapitalize="off" placeholder="tape help…">
+    </form>
+  </div>
+</div></section>
+
+<section class="band" id="parcours"><div class="wrap">
+  <h2>Mon parcours</h2>
+  <p class="sub">Clique sur une étape.</p>
+  <div class="tl" id="tl" role="tablist" aria-label="Étapes du parcours"></div>
+  <div class="tl-card" id="tlCard"></div>
+</div></section>
+
+<section class="band" id="profil"><div class="wrap prof">
+  <div class="glass">
+    <h2>Pourquoi la reconversion</h2>
+    <p class="lead">Après 22 ans chez OGF, je me reconvertis dans les systèmes et réseaux, un domaine qui me passionne.</p>
+    <p>Chauffeur porteur de 2004 à 2026, j'organisais les obsèques avec les différents intervenants, je répartissais les tâches avec l'équipe et j'accompagnais les familles dans des moments difficiles. Ce métier m'a appris la rigueur, le respect strict des procédures et le calme face à l'imprévu.</p>
+    <p>En BTS SIO option SISR, je développe mes compétences en configuration de postes, administration système, réseau et virtualisation. Mon objectif : devenir administrateur systèmes et réseaux et contribuer à la performance et à la sécurité des infrastructures.</p>
+  </div>
+  <div class="atouts" id="atouts"></div>
+</div></section>
+
+<section class="band" id="situations"><div class="wrap">
+  <h2>Situations professionnelles</h2>
+  <p class="sub">Cas réalisés en BTS SIO, au format de l'épreuve. Ouvre un fichier.</p>
+  <div class="ide">
+    <div class="bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><b>situations — Visual Studio Code</b></div>
+    <div class="ide-body">
+      <aside class="tree" id="tree" role="tablist" aria-label="Fichiers des situations"></aside>
+      <div class="editor">
+        <div class="tabs" id="tabs"></div>
+        <article class="doc" id="doc" role="tabpanel"></article>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="reseau"><div class="wrap net-grid">
+  <div class="topo-wrap">
+    <h2>Mes projets sur le réseau</h2>
+    <p class="sub">Cas d'entreprise MÉCAFLUX (PME, 3 sites), MyDigitalSchool 2026. Clique sur un équipement.</p>
+    <div class="fig topo" id="topo"><svg id="topoSvg" role="img" aria-label="Topologie réseau cliquable de mes projets"></svg></div>
+  </div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Compétences</h2>
+  <div class="filters" id="filters" role="group" aria-label="Filtrer les compétences"></div>
+  <div class="skills" id="skillGrid"></div>
+  <div class="edu">
+    <div class="glass"><span class="yr">2026 → 2028</span><b>BTS SIO option SISR</b><p>MyDigitalSchool Lille, en alternance. Postes, Windows et Linux, virtualisation et serveurs, cybersécurité, sauvegardes, assistance aux utilisateurs, documentation technique.</p></div>
+    <div class="glass"><span class="yr">2000 → 2002</span><b>Bac pro Plasturgie</b><p>Lycée Le Barrault, Paris 13e. Réglage et conduite de machines, contrôle qualité, maintenance et sécurité.</p></div>
+    <div class="glass"><span class="yr">Langue · loisirs</span><b>Anglais A2</b><p>Cinéma, sport, voyage, mode, musique, jeux vidéo.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <div class="cta">
+    <h2>Connexion établie.<br>On travaille ensemble ?</h2>
+    <p>Je cherche une entreprise de la métropole lilloise pour 18 mois d'alternance : 3 jours à l'école, 2 jours en entreprise. Disponible immédiatement, véhiculé.</p>
+    <div class="contacts">
+      <button class="ct" id="copyMail" type="button"><span>E-mail</span><b>karimo94450@hotmail.fr</b><i>Cliquer pour copier</i></button>
+      <button class="ct" id="copyTel" type="button"><span>Téléphone</span><b>06 63 67 27 19</b><i>Cliquer pour copier</i></button>
+      <a class="ct" href="https://linkedin.com/in/karim-touati-it"><span>LinkedIn</span><b>karim-touati-it</b><i>Ouvrir le profil</i></a>
+      <a class="ct" href="https://github.com/karimo59260"><span>GitHub</span><b>karimo59260</b><i>Voir mes dépôts</i></a>
+    </div>
+  </div>
+</div></section>
+
+<footer>&gt;_ Karim Touati · BTS SIO SISR · Lille · 2026 · <a href="https://karimo59260.github.io">Portfolio n°1</a></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
