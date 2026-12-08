@@ -8,24 +8,30 @@ const copy=async(txt,label)=>{try{await navigator.clipboard.writeText(txt);toast
 
 // ===== Données =====
 const sits=[
- {f:'situation-01.md',c:'var(--cyan)',t:'Renouvellement du parc de 40 postes',m:'MÉCAFLUX · site de Roanne · projet de cours 2026',big:'62 308 € HT',bl:'7 692 € sous le budget',
-  ctx:"Les 40 postes du site, achetés en 2018, tournent sous Windows 10 dont le support a pris fin en octobre 2025, et leurs processeurs ne sont pas compatibles Windows 11. Le directeur m'a demandé un plan de renouvellement.",
-  dem:"J'ai recensé l'existant et les contraintes, défini une configuration pour chacun des quatre profils (administration, commerciaux, bureau d'études, atelier), puis calculé le coût total de possession sur 5 ans de trois scénarios : postes fixes, portables et bureaux virtuels.",
-  res:"Seule la solution mixte respecte à la fois le budget de 70 000 € et la mobilité des commerciaux : postes fixes pour la plupart des profils, portables chiffrés pour les 8 commerciaux. 91 965 € HT sur 5 ans, soit 38,32 € par utilisateur et par mois.",
-  bil:"Un prix d'achat ne suffit pas pour décider : électricité, temps technicien, licences et fin de vie changent le classement.",
-  tools:['Excel','draw.io','Hyper-V','note de synthèse'],comp:'Gérer le patrimoine informatique · Organiser son développement professionnel'},
- {f:'situation-02.md',c:'var(--pink)',t:"Panne d'alimentation sur un poste",m:'Autotech · pièces automobiles · 80 postes · mai 2026',big:'350 → 550 W',bl:'plus aucun redémarrage',
-  ctx:"Depuis quinze jours, un poste du bureau d'études redémarrait trois à quatre fois par jour et l'utilisateur perdait tout son travail.",
-  dem:"Observateur d'événements, mises à jour Windows, test mémoire pour écarter la RAM. En ouvrant le poste : alimentation encrassée, ventilateur bruyant. Au wattmètre, le poste tirait 310 W pour une alimentation de 350 W.",
-  res:"Alimentation remplacée par un modèle de 550 W : le poste est redevenu stable.",
-  bil:"J'ai multiplié les tests avant de penser au matériel. Je vérifie désormais l'alimentation plus tôt dans mon diagnostic.",
+ {f:'situation-01.md',c:'var(--cyan)',t:'Monter une maquette de virtualisation sous Hyper-V',m:'MCX · PME fictive de la métropole lilloise · décembre 2026',big:'3 VM',bl:'dont 1 créée en une commande PowerShell',url:'https://karimo59260.github.io/situation-01.html',
+  ctx:"MCX compte une trentaine de salariés et un service informatique de deux personnes. L'entreprise veut tester des serveurs Linux et Windows 11 sans toucher à la production, mais n'a pas de laboratoire de test. Le responsable m'a demandé une maquette sous Hyper-V : un serveur Ubuntu et un poste Windows 11 qui communiquent, des points de contrôle, et une VM Linux créée en une seule commande PowerShell.",
+  dem:"Activation d'Hyper-V sur Windows Éducation et arborescence C:\\HyperV. VM MCX-LNX01 en génération 2 (Ubuntu Server 24.04.3, OpenSSH), recréée proprement après un problème de connexion. VM Windows 11 avec TPM virtuel, démarrage sécurisé et session avancée. Exploitation avec les points de contrôle et PowerShell (Get-VM, Checkpoint-VM, Restore-VMSnapshot), puis script New-MaquetteLinux.ps1.",
+  res:"Ubuntu à jour, connexion SSH et ping depuis Windows réussis, TPM 2.0 et démarrage sécurisé actifs sur la VM Windows 11. Le script crée en une fois une VM Ubuntu prête à installer : 2 Go de RAM, 2 vCPU, disque de 25 Go, ISO montée.",
+  bil:"Je suis passé de VirtualBox à Hyper-V, demandé en entreprise. Recréer la première VM m'a fait mieux comprendre le réseau virtuel, et un seul backtick mal placé suffit à casser une commande PowerShell. Pour aller plus loin : commutateur interne avec IP fixes et un vrai service sur le serveur Ubuntu.",
+  tools:['Hyper-V','Ubuntu Server 24.04','Windows 11','PowerShell','SSH'],comp:"Gérer le patrimoine informatique · Mettre à disposition des utilisateurs un service informatique · Organiser son développement professionnel · Installer, tester, exploiter une infrastructure réseau (bloc 2 SISR)"},
+ {f:'situation-02.md',c:'var(--green)',t:'Préparer un poste pour une nouvelle utilisatrice',m:'PME · 45 postes · service informatique · mars 2026',big:'Lundi 9 h',bl:'poste prêt à l\'arrivée',url:'https://karimo59260.github.io/situation-02.html',
+  ctx:"Une assistante commerciale arrivait le lundi suivant à 9 h. Je devais lui préparer un portable rendu trois semaines plus tôt par un ancien salarié, avec ses documents encore dessus. Plutôt que de réinitialiser directement, j'ai choisi de tout sauvegarder avant de réinstaller.",
+  dem:"Sauvegarde des documents sur le serveur de fichiers et copie au responsable, réinstallation de Windows 11 par clé USB, logiciels standards, jonction au domaine, compte Active Directory dans le groupe commerce, imprimante réseau, mise à jour de la fiche GLPI (numéro de série, nouveau nom).",
+  res:"1,2 Go de données sauvegardées puis effacées, ancien compte supprimé, poste opérationnel le lundi à 9 h, mot de passe changé par l'utilisatrice à sa première connexion.",
+  bil:"J'aurais dû vérifier la licence Office avant de réinstaller : 40 minutes perdues à la retrouver. Je note désormais les licences du poste avant toute réinstallation.",
+  tools:['Windows 11','Active Directory','GLPI 10','clé USB'],comp:"Gérer le patrimoine informatique · Mettre à disposition des utilisateurs un service informatique · Répondre aux incidents et aux demandes d'assistance"},
+ {f:'situation-03.md',c:'var(--pink)',t:'Diagnostiquer des redémarrages répétés',m:'Autotech · pièces automobiles · 80 postes · mai 2026',big:'350 → 550 W',bl:'plus aucun redémarrage',url:'https://karimo59260.github.io/situation-03.html',
+  ctx:"Depuis quinze jours, un poste du bureau d'études redémarrait trois à quatre fois par jour, et l'utilisateur perdait tout son travail en cours.",
+  dem:"Observateur d'événements et mises à jour Windows pour écarter le logiciel, MemTest sans erreur pour écarter la RAM. En ouvrant le poste : alimentation poussiéreuse et ventilateur bruyant. À la prise wattmètre, le poste tirait jusqu'à 310 W pour 350 W, près de 90 % de la capacité.",
+  res:"Alimentation remplacée par un modèle de 550 W (charge ramenée à environ 56 %), poste surveillé plusieurs jours : plus aucun redémarrage ni perte de travail.",
+  bil:"J'ai enchaîné les tests et redémarré le poste 22 fois avant de penser à l'alimentation. Face à des redémarrages brutaux sans erreur claire, je vérifie maintenant l'alimentation et la consommation en premier.",
   tools:["observateur d'événements",'Windows Update','MemTest','wattmètre'],comp:"Gérer le patrimoine informatique · Répondre aux incidents et aux demandes d'assistance"},
- {f:'situation-03.md',c:'var(--green)',t:"Préparation du poste d'une nouvelle arrivée",m:'PME · 45 postes · service informatique · mars 2026',big:'Lundi 9 h',bl:'poste prêt à l\'arrivée',
-  ctx:"Une assistante commerciale arrivait le lundi suivant. Je devais lui préparer un portable rendu trois semaines plus tôt par un ancien salarié.",
-  dem:"Sauvegarde des documents sur le serveur de fichiers, réinstallation de Windows 11 par clé USB, logiciels standards, jonction au domaine, compte Active Directory dans le groupe commerce, imprimante réseau, mise à jour de la fiche GLPI.",
-  res:"Données sauvegardées puis effacées, poste opérationnel le lundi matin, mot de passe changé par l'utilisatrice à sa première connexion.",
-  bil:"J'aurais dû vérifier la licence Office avant l'effacement : 40 minutes de recherche évitées.",
-  tools:['Windows 11','Active Directory','GLPI 10','clé USB'],comp:"Mettre à disposition des utilisateurs un service informatique · Gérer le patrimoine informatique"}
+ {f:'situation-04.md',c:'var(--amber)',t:'Passer à Windows Éducation pour utiliser Hyper-V',m:'Poste personnel · PC Gigabyte A16 · avant le TP de virtualisation',big:'Famille → Éducation',bl:'sans réinstallation',url:'https://karimo59260.github.io/situation-04.html',
+  ctx:"Le TP de virtualisation demande Hyper-V, mais mon PC portable était livré avec Windows 11 Famille, qui ne l'inclut pas. L'école fournit une licence Windows Éducation à ses étudiants.",
+  dem:"Vérification que l'édition Famille n'a pas Hyper-V, récupération de la clé Éducation sur Azure Dev Tools for Teaching avec mon compte étudiant, changement de clé dans Paramètres > Système > Activation, redémarrage, puis activation d'Hyper-V.",
+  res:"Windows 11 Éducation activé, Hyper-V disponible, fichiers et logiciels conservés. Le TP a pu être réalisé : une VM Ubuntu Server et une VM Windows 11.",
+  bil:"Les éditions de Windows n'ont pas les mêmes fonctionnalités. Le changement s'est bien passé, mais sans sauvegarde ni point de restauration avant : je les ferai systématiquement, comme sur le poste d'un utilisateur.",
+  tools:['Windows 11 Éducation','Azure Dev Tools for Teaching','Hyper-V'],comp:"Gérer le patrimoine informatique · Répondre aux incidents et aux demandes d'assistance · Organiser son développement professionnel"}
 ];
 const steps=[
  {y:'2002',c:'var(--amber)',t:'Bac pro Plasturgie',s:'Lycée',m:'2000 → 2002 · Lycée Le Barrault, Paris 13e',big:'Bac',l:['Réglage et conduite de machines','Contrôle qualité','Maintenance et sécurité']},
@@ -147,7 +153,7 @@ const openSit=i=>{const s=sits[i];
  doc.style.setProperty('--c',s.c);doc.style.animation='none';void doc.offsetWidth;doc.style.animation='';
  doc.innerHTML=`<div class="top"><div><h3>${s.t}</h3><p class="m">${s.m}</p></div><div class="kpi"><strong>${s.big}</strong><span>${s.bl}</span></div></div>
  <div class="steps"><div><h4>Contexte</h4><p>${s.ctx}</p></div><div><h4>Démarche</h4><p>${s.dem}</p></div><div><h4>Résultat</h4><p>${s.res}</p></div><div><h4>Bilan personnel</h4><p>${s.bil}</p></div></div>
- <div class="tags">${s.tools.map(t=>`<span>${t}</span>`).join('')}</div><p class="comp">Compétences : ${s.comp}</p>`};
+ <div class="tags">${s.tools.map(t=>`<span>${t}</span>`).join('')}</div><p class="comp">Compétences : ${s.comp}</p><p class="comp"><a href="${s.url}" target="_blank" rel="noreferrer" style="color:var(--c)">Voir la fiche complète →</a></p>`};
 tree.innerHTML=`<div class="dir">▾ SITUATIONS</div>`+sits.map((s,i)=>`<button type="button" role="tab" data-i="${i}" style="--c:${s.c}">${s.f}</button>`).join('');
 tabs.innerHTML=sits.map((s,i)=>`<button type="button" data-i="${i}" style="--c:${s.c}">${s.f}</button>`).join('');
 [...tree.querySelectorAll('button'),...tabs.querySelectorAll('button')].forEach(b=>b.addEventListener('click',()=>openSit(+b.dataset.i)));
